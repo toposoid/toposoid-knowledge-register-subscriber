@@ -175,7 +175,7 @@ object KnowledgeRegisterSubscriber extends App {
         knowledgeForParsers.foldLeft(List.empty[KnowledgeForParser]) {
           (acc, x) => {
             val knowledgeForImages: List[KnowledgeForImage] = x.knowledge.knowledgeForImages.map(y => {
-              val imageFeatureId = java.util.UUID.randomUUID().toString
+              val imageFeatureId = ToposoidUtils.generateId()
               val json: String = Json.toJson(KnowledgeForImage(imageFeatureId, y.imageReference)).toString()
               val knowledgeForImageJson: String = ToposoidUtils.callComponent(json,
                 conf.getString("TOPOSOID_CONTENTS_ADMIN_HOST"),
@@ -200,7 +200,7 @@ object KnowledgeRegisterSubscriber extends App {
         knowledgeForParsers.foldLeft(List.empty[KnowledgeForParser]) {
           (acc, x) => {
             val knowledgeForTables: List[KnowledgeForTable] = x.knowledge.knowledgeForTables.map(y => {
-              val tableFeatureId = java.util.UUID.randomUUID().toString
+              val tableFeatureId = ToposoidUtils.generateId()
               val json: String = Json.toJson(KnowledgeForTable(tableFeatureId, y.tableReference)).toString()
               val knowledgeForTableJson: String = ToposoidUtils.callComponent(json,
                 conf.getString("TOPOSOID_CONTENTS_ADMIN_HOST"),
