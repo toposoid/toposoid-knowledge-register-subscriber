@@ -12,7 +12,9 @@ RUN apt-get update \
 && git fetch origin ${TARGET_BRANCH} \
 && git checkout ${TARGET_BRANCH} \
 && sbt publishLocal \
-&& rm -Rf ./target
+&& rm -Rf ./target \
+&& mkdir -p /tmp/share
+
 
 COPY ./docker-entrypoint.sh /app/
 ENTRYPOINT ["/app/docker-entrypoint.sh"]
