@@ -7,17 +7,16 @@ This microservice provides the functionality for manual registration.
 [![Test And Build](https://github.com/toposoid/toposoid-knowledge-register-subscriber/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/toposoid-knowledge-register-subscriber/actions/workflows/action.yml)
 
 ## Requirements
-- Scala version 3.3.6   
-- Sbt version 1.9.0
+- Docker version 29.4.x, or later
+- docker-compose version 5.1.x
 
 ## Recommended Environment For Standalone
 * Required: at least 8GB of RAM.
-* Required: at least 1.33G of HDD(Docker Image Size)
+* Required: at least 4.34G of HDD(Docker Image Size)
 
 ## Setup
 ```
-sbt　publishLocal
-sbt "runMain com.ideal.linked.toposoid.mq.KnowledgeRegisterSubscriber"
+docker compose up
 ```
 
 ## Usage
