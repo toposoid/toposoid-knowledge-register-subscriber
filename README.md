@@ -7,8 +7,8 @@ This microservice provides the functionality for manual registration.
 [![Test And Build](https://github.com/toposoid/toposoid-knowledge-register-subscriber/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/toposoid-knowledge-register-subscriber/actions/workflows/action.yml)
 
 ## Requirements
-Scala version 2.13.x,   
-Sbt version 1.4.9.
+- Scala version 3.3.6   
+- Sbt version 1.9.0
 
 ## Recommended Environment For Standalone
 * Required: at least 8GB of RAM.
@@ -22,7 +22,7 @@ sbt "runMain com.ideal.linked.toposoid.mq.KnowledgeRegisterSubscriber"
 
 ## Usage
 ```bash
-echo 'MessageBody=
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-subscriber/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-subscriber && ./get_test_token.sh") && echo 'MessageBody=
 {
   "knowledgeSentenceSet": {
     "premiseList": [],
@@ -52,10 +52,10 @@ echo 'MessageBody=
     "claimLogicRelation": []
   },
   "transversalState": {
-    "userId": "test-user",
+    "userId": "ossuser",
     "username": "guest",
     "roleId": 0,
-    "csrfToken": ""
+    "csrfToken": "'$TOKEN'"
   }
 }' |  sed 's/ /%20/g' > /tmp/test.json && curl -X POST -d@/tmp/test.json "http://localhost:9324?Action=SendMessage&QueueUrl=http://localhost:9324/toposoid-knowledge-register-queue.fifo&MessageGroupId=x"
 ```
