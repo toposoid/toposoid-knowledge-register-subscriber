@@ -3,8 +3,7 @@ This is a subscriber that works as a microservice within the Toposoid project.
 Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project](https://github.com/toposoid/toposoid.git))
 This microservice provides the functionality for manual registration.
 
-
-[![Test And Build](https://github.com/toposoid/toposoid-knowledge-register-subscriber/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/toposoid-knowledge-register-subscriber/actions/workflows/action.yml)
+[![Test And Build](https://github.com/toposoid/toposoid-knowledge-register-subscriber/actions/workflows/action-main.yml/badge.svg)](https://github.com/toposoid/toposoid-knowledge-register-subscriber/actions/workflows/action-main.yml)
 
 ## Requirements
 - Docker version 29.4.x, or later
@@ -21,7 +20,7 @@ docker compose up
 
 ## Usage
 ```bash
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-subscriber/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-subscriber && ./get_test_token.sh") && echo 'MessageBody=
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-subscriber/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-subscriber && ./get_test_token.sh") && echo 'MessageBody=
 {
   "knowledgeSentenceSet": {
     "premiseList": [],
