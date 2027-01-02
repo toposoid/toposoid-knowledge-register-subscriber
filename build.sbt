@@ -2,7 +2,7 @@ import Dependencies._
 import de.heikoseeberger.sbtheader.License
 
 ThisBuild / scalaVersion     := "3.3.6"
-ThisBuild / version          := "0.7-SNAPSHOT"
+ThisBuild / version          := "0.7"
 ThisBuild / organization     := "com.ideal.linked"
 //ThisBuild / organizationName := "toposoid-knowledge-register-subscriber"
 
@@ -15,18 +15,18 @@ val PekkoHttpVersion = "1.1.0"
 lazy val root = (project in file("."))
   .settings(
     name := "toposoid-knowledge-register-subscriber",
-    resolvers += Resolver.mavenLocal,    
+    resolvers += Resolver.mavenLocal,
     mainClass := Some("com.ideal.linked.toposoid.mq.KnowledgeRegisterSubscriber"),
     libraryDependencies += scalaTest % Test,
-    libraryDependencies += "com.ideal.linked" %% "toposoid-sentence-transformer-neo4j" % "0.7-SNAPSHOT" exclude("org.slf4j","slf4j-api"),
-    libraryDependencies += "com.ideal.linked" %% "toposoid-feature-vectorizer" % "0.7-SNAPSHOT" exclude("org.slf4j","slf4j-api"),
+    libraryDependencies += "com.ideal.linked" %% "toposoid-sentence-transformer-neo4j" % "0.7" exclude("org.slf4j","slf4j-api"),
+    libraryDependencies += "com.ideal.linked" %% "toposoid-feature-vectorizer" % "0.7" exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "org.apache.pekko" %% "pekko-connectors-sqs" % "1.2.0" exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "org.apache.pekko" %% "pekko-stream" % PekkoVersion exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "org.apache.pekko" %% "pekko-http" % PekkoHttpVersion exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "org.apache.pekko" %% "pekko-actor-typed" % PekkoVersion exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "org.apache.pekko" %% "pekko-serialization-jackson" % PekkoVersion exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "org.apache.pekko" %% "pekko-slf4j" % PekkoVersion exclude("org.slf4j","slf4j-api"),
-    libraryDependencies += "org.playframework" %% "play-json" % "3.0.6" exclude("org.slf4j","slf4j-api"),     
+    libraryDependencies += "org.playframework" %% "play-json" % "3.0.6" exclude("org.slf4j","slf4j-api"),
     libraryDependencies += "org.slf4j" % "slf4j-api" % "1.7.36",
   )
 
